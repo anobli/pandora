@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Alexandre Bailon
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig NILUS
+	bool "Nilus irrigation subsystem"
+	help
+	  Enable the Nilus irrigation subsystem.
+
+if NILUS
+
+config NILUS_VALVE
+	bool "Nilus valve HAL"
+	default y
+	help
+	  Valve abstraction (nilus_valve_ops: open/close/set_aperture/
+	  get_state/get_aperture) with an async state-change callback list.
+	  Valves are reached through the ops table instead of Zephyr's
+	  device model, so they can be registered or removed at runtime.
+
+endif # NILUS
